@@ -10,7 +10,7 @@ from pathlib import Path
 # ---- Degistirebilecegin bilgiler ----
 # Palet: petrol laciverti zemin, gok mavisi ve limon yesili
 ZEMIN, PANEL, MAVI, LIMON = "#0a1a2f", "#14294a", "#7fb2ff", "#c6f24e"
-KULLANICI = os.environ.get("GITHUB_REPOSITORY_OWNER", "hasanalicolak")  # GitHub Actions sahibini kendisi verir
+KULLANICI = os.environ.get("GITHUB_REPOSITORY_OWNER", "mhasanalicolak")  # GitHub Actions sahibini kendisi verir
 AD = "Hasan Ali Çolak"
 ROL = "Yapay Zeka Operatörlüğü öğrencisi"
 LINKEDIN = "mhasanalicolak"
