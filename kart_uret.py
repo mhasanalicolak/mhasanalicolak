@@ -53,10 +53,10 @@ def yazi(x, y, metin, boy=16, renk=BEYAZ, kalin=400, ek=""):
     return f'<text x="{x}" y="{y}" font-size="{boy}" fill="{renk}" font-weight="{kalin}" {ek}>{escape(str(metin))}</text>'
 
 
-def kart(dosya, g, y, baslik, ic, zemin=ZEMIN, yan=0):
+def kart(dosya, g, y, baslik, ic, zemin=ZEMIN, yan=0, kose=24):
     """Duz zeminli ortak kart; altta ve yanda seffaf pay birakir."""
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{g+2*yan}" height="{y+10}" viewBox="{-yan} 0 {g+2*yan} {y+10}" role="img" {FONT}>'
-           f'<title>{escape(baslik)}</title><rect width="{g}" height="{y}" rx="24" fill="{zemin}"/>{ic}</svg>')
+           f'<title>{escape(baslik)}</title><rect width="{g}" height="{y}" rx="{kose}" fill="{zemin}"/>{ic}</svg>')
     (CIKTI / dosya).write_text(svg, encoding="utf-8", newline="\n")
 
 
@@ -71,7 +71,7 @@ def giris(k):
         s += f'<rect x="{x}" y="158" width="{w:.0f}" height="34" rx="17" fill="{PANEL}"/>'
         s += yazi(f"{x + w / 2:.0f}", 181, e, 18, MAVI, 600, 'text-anchor="middle"')
         x += w + 10
-    kart("giris.svg", 640, 218, f"{AD}, {ROL}", s)
+    kart("giris-mobil.svg", 640, 218, f"{AD}, {ROL}", s)
 
 
 def kapsul(haftalar):
@@ -89,7 +89,7 @@ def kapsul(haftalar):
     s += yazi(28, 262, f"{sum(son)} katkı", 26, BEYAZ, 700) + yazi(28, 288, f"son {len(son)} hafta", 18, SOLUK)
     s += yazi(612, 262, f"En yoğun hafta: {enk}", 18, LIMON, 600, 'text-anchor="end"')
     s += yazi(612, 288, "Her kapsül bir hafta", 18, SOLUK, 400, 'text-anchor="end"')
-    kart("kapsul.svg", 640, 310, f"Haftalık katkılar: son {len(son)} haftada {sum(son)} katkı", s)
+    kart("kapsul-mobil.svg", 640, 310, f"Haftalık katkılar: son {len(son)} haftada {sum(son)} katkı", s)
 
 
 def sayilar(k, takvim):
@@ -101,7 +101,7 @@ def sayilar(k, takvim):
         x = 22 + i * 151
         s += f'<rect x="{x}" y="22" width="143" height="86" rx="22" fill="{PANEL}"/>'
         s += yazi(x + 14, 50, ad, 19, SOLUK) + yazi(x + 14, 90, n, 32, renk, 700)
-    kart("sayilar.svg", 640, 130, ", ".join(f"{a}: {n}" for a, n, _ in kutular), s)
+    kart("sayilar-mobil.svg", 640, 130, ", ".join(f"{a}: {n}" for a, n, _ in kutular), s)
 
 
 def diller(k):
@@ -115,23 +115,70 @@ def diller(k):
         y, c = 72 + i * 32, LIMON if i == 0 else MAVI
         s += yazi(28, y, d, 19, BEYAZ, 600) + f'<rect x="240" y="{y-13}" width="320" height="14" rx="7" fill="{PANEL}"/>'
         s += f'<rect x="240" y="{y-13}" width="{320*n/ilk[0][1]:.0f}" height="14" rx="7" fill="{c}"/>' + yazi(612, y, n, 19, BEYAZ, 700, 'text-anchor="end"')
-    kart("diller.svg", 640, 72 + len(ilk) * 32, "Ana diline göre repo sayısı: " + ", ".join(f"{d} {n}" for d, n in ilk), s)
+    kart("diller-mobil.svg", 640, 72 + len(ilk) * 32, "Ana diline göre repo sayısı: " + ", ".join(f"{d} {n}" for d, n in ilk), s)
+    s = yazi(28, 34, "Ana diline göre repo sayısı", 14, SOLUK)
+    for i, (d, n) in enumerate(ilk):
+        y, c = 62 + i * 24, LIMON if i == 0 else MAVI
+        s += yazi(28, y, d, 14, BEYAZ) + f'<rect x="170" y="{y-8}" width="620" height="6" rx="3" fill="{PANEL}"/>'
+        s += f'<rect x="170" y="{y-8}" width="{620*n/ilk[0][1]:.0f}" height="6" rx="3" fill="{c}"/>' + yazi(832, y, n, 14, BEYAZ, 600, 'text-anchor="end"')
+    kart("diller.svg", 860, 58 + len(ilk) * 24, "Ana diline göre repo sayısı: " + ", ".join(f"{d} {n}" for d, n in ilk), s, ZEMIN, 0, 16)
 
 
 def projeler():
     for dosya, ad, satirlar, tekno, not_, renk in PROJELER:
-        s = yazi(22, 42, ad, 20, renk, 700)
-        s += "".join(yazi(22, 72 + i * 22, t, 16, "#dbe4f5") for i, t in enumerate(satirlar))
-        s += yazi(22, 130, tekno, 16, SOLUK, 600)
+        s = yazi(20, 32, ad, 16, renk, 600)
+        s += "".join(yazi(20, 55 + i * 19, t, 14, "#dbe4f5") for i, t in enumerate(satirlar))
+        s += yazi(20, 101, tekno, 13, SOLUK)
         if not_:
-            s += f'<rect x="224" y="109" width="98" height="30" rx="15" fill="{renk}"/>' + yazi(273, 130, not_, 16, ZEMIN, 700, 'text-anchor="middle"')
-        kart(f"proje-{dosya}.svg", 340, 154, f"{ad}: {' '.join(satirlar)}", s, PANEL, 5)
+            s += yazi(380, 101, not_, 13, renk, 600, 'text-anchor="end"')
+        kart(f"proje-{dosya}.svg", 400, 118, f"{ad}: {' '.join(satirlar)}", s, PANEL, 5, 14)
 
 
 def iletisim():
-    s = f'<rect x="6" y="6" width="118" height="44" rx="22" fill="{LIMON}"/>' + yazi(65, 35, "LinkedIn", 19, ZEMIN, 700, 'text-anchor="middle"')
-    s += yazi(142, 35, "in/" + LINKEDIN, 19, MAVI, 600)
-    kart("linkedin.svg", 340, 56, f"LinkedIn: {LINKEDIN}", s.replace('rx="24"', 'rx="28"'), PANEL)
+    s = f'<rect x="4" y="4" width="76" height="28" rx="14" fill="{LIMON}"/>' + yazi(42, 23, "LinkedIn", 13, ZEMIN, 600, 'text-anchor="middle"')
+    s += yazi(92, 23, "in/" + LINKEDIN, 14, MAVI)
+    kart("linkedin.svg", 222, 36, f"LinkedIn: {LINKEDIN}", s, PANEL, 0, 18)
+
+
+# ---- Bilgisayar surumleri: 860 genislik, sayfadaki yaziyla ayni boy ----
+def giris_genis(k):
+    s = yazi(28, 40, ROL, 14, LIMON) + yazi(28, 73, AD, 28, BEYAZ, 600) + yazi(28, 96, OKUL, 14, SOLUK)
+    s += f'<clipPath id="a"><rect x="750" y="32" width="80" height="80" rx="20"/></clipPath><rect x="748" y="30" width="84" height="84" rx="22" fill="{LIMON}"/>'
+    s += f'<image href="{k["avatar"]}" x="750" y="32" width="80" height="80" clip-path="url(#a)"/>'
+    x = 28
+    for e in ETIKETLER:
+        w = 24 + len(e) * 7.6
+        s += f'<rect x="{x:.0f}" y="110" width="{w:.0f}" height="24" rx="12" fill="{PANEL}"/>'
+        s += yazi(f"{x + w / 2:.0f}", 127, e, 13, MAVI, 400, 'text-anchor="middle"')
+        x += w + 8
+    kart("giris.svg", 860, 152, f"{AD}, {ROL}", s, ZEMIN, 0, 16)
+
+
+def kapsul_genis(haftalar):
+    son = [sum(g["contributionCount"] for g in h["contributionDays"]) for h in haftalar[-HAFTA_SAYISI:]]
+    enk, bas, adim, g, b = max(max(son), 1), 270, 562 / len(son), 14, 96
+    s = yazi(28, 72, sum(son), 34, BEYAZ, 600) + yazi(28, 95, f"katkı, son {len(son)} hafta", 14, SOLUK)
+    s += yazi(28, 126, f"En yoğun hafta: {enk}", 14, LIMON)
+    for i, n in enumerate(son):
+        x, h = bas + i * adim + (adim - g) / 2, (g + n / enk * (b - g)) if n else 0
+        renk = LIMON if n == enk else MAVI
+        s += f'<rect x="{x:.1f}" y="46" width="{g}" height="{b}" rx="7" fill="{PANEL}"/>'
+        if n:
+            s += f'<rect x="{x:.1f}" y="{46+b-h:.1f}" width="{g}" height="{h:.1f}" rx="7" fill="{renk}"/>'
+        s += yazi(f"{x + g/2:.1f}", 34, n, 13, renk if n == enk else SOLUK, 400, 'text-anchor="middle"')
+    kart("kapsul.svg", 860, 164, f"Haftalık katkılar: son {len(son)} haftada {sum(son)} katkı", s, ZEMIN, 0, 16)
+
+
+def sayilar_genis(k, takvim):
+    aktif = sum(g["contributionCount"] > 0 for h in takvim["weeks"] for g in h["contributionDays"])
+    kutular = [("Yıllık katkı", takvim["totalContributions"], MAVI), ("Aktif gün", aktif, LIMON),
+               ("Açık repo", k["repositories"]["totalCount"], MAVI), ("Takipçi", k["followers"]["totalCount"], LIMON)]
+    s = ""
+    for i, (ad, n, renk) in enumerate(kutular):
+        x = i * 217.5
+        s += f'<rect x="{x}" y="0" width="207.5" height="48" rx="14" fill="{PANEL}"/>'
+        s += yazi(x + 18, 29, ad, 14, SOLUK) + yazi(x + 189.5, 31, n, 20, renk, 600, 'text-anchor="end"')
+    kart("sayilar.svg", 860, 48, ", ".join(f"{a}: {n}" for a, n, _ in kutular), s, "none", 0, 14)
 
 
 if __name__ == "__main__":
@@ -144,5 +191,6 @@ if __name__ == "__main__":
     CIKTI.mkdir(exist_ok=True)
     takvim = k["contributionsCollection"]["contributionCalendar"]
     giris(k); kapsul(takvim["weeks"]); sayilar(k, takvim); diller(k); projeler(); iletisim()
+    giris_genis(k); kapsul_genis(takvim["weeks"]); sayilar_genis(k, takvim)
     DURUM.write_text(json.dumps(durum, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     print("Kartlar hazir:", ", ".join(sorted(p.name for p in CIKTI.glob("*.svg"))))

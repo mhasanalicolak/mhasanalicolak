@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="kartlar/giris.svg" width="100%" alt="Hasan Ali Çolak, Marmara Üniversitesi Yapay Zeka Operatörlüğü öğrencisi" />
+  <picture><source media="(max-width: 600px)" srcset="kartlar/giris-mobil.svg" /><img src="kartlar/giris.svg" alt="Hasan Ali Çolak, Marmara Üniversitesi Yapay Zeka Operatörlüğü öğrencisi" /></picture>
 </p>
 
 Merhaba, ben **Hasan Ali Çolak** (Muhammet Hasan Ali Çolak). Marmara Üniversitesi'nde **Yapay Zeka Operatörlüğü** okuyorum. **Python** ile makine öğrenmesi ve derin öğrenme, **C#** ile nesne yönelimli programlama projeleri geliştiriyorum.
@@ -18,8 +18,8 @@ ben = {
 ## Haftalık katkılarım
 
 <p align="center">
-  <img src="kartlar/kapsul.svg" width="100%" alt="Son 14 haftadaki GitHub katkılarımı hafta hafta gösteren grafik" />
-  <img src="kartlar/sayilar.svg" width="100%" alt="Yıllık katkı, aktif gün, açık repo ve takipçi sayılarım" />
+  <picture><source media="(max-width: 600px)" srcset="kartlar/kapsul-mobil.svg" /><img src="kartlar/kapsul.svg" alt="Son 14 haftadaki GitHub katkılarımı hafta hafta gösteren grafik" /></picture>
+  <picture><source media="(max-width: 600px)" srcset="kartlar/sayilar-mobil.svg" /><img src="kartlar/sayilar.svg" alt="Yıllık katkı, aktif gün, açık repo ve takipçi sayılarım" /></picture>
 </p>
 
 ## Öne çıkan projeler
@@ -38,9 +38,9 @@ ben = {
 ## Kullandığım diller
 
 <p align="center">
-  <img src="kartlar/diller.svg" width="100%" alt="Repolarımın ana dillere göre dağılımı" />
+  <picture><source media="(max-width: 600px)" srcset="kartlar/diller-mobil.svg" /><img src="kartlar/diller.svg" alt="Repolarımın ana dillere göre dağılımı" /></picture>
 </p>
 
 ## İletişim
 
-<a href="https://www.linkedin.com/in/mhasanalicolak/"><img src="kartlar/linkedin.svg" width="400" alt="Hasan Ali Çolak LinkedIn profili" /></a>
+<a href="https://www.linkedin.com/in/mhasanalicolak/"><img src="kartlar/linkedin.svg" alt="Hasan Ali Çolak LinkedIn profili" /></a>
