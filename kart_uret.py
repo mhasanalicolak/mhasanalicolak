@@ -10,9 +10,10 @@ from pathlib import Path
 # ---- Degistirebilecegin bilgiler ----
 # Palet: petrol laciverti zemin, gok mavisi ve limon yesili
 ZEMIN, PANEL, MAVI, LIMON = "#0a1a2f", "#14294a", "#7fb2ff", "#c6f24e"
-KULLANICI = "muhammedhasancolak-stack"
-AD = "Hasan Çolak"
-ROL = "Yapay Zeka Programcılığı öğrencisi"
+KULLANICI = os.environ.get("GITHUB_REPOSITORY_OWNER", "hasanalicolak")  # GitHub Actions sahibini kendisi verir
+AD = "Hasan Ali Çolak"
+ROL = "Yapay Zeka Operatörlüğü öğrencisi"
+LINKEDIN = "mhasanalicolak"
 OKUL = "Marmara Üniversitesi"
 ETIKETLER = ["Python", "C#", "C++", "SQL", "Makine öğrenmesi"]
 HAFTA_SAYISI = 14
@@ -127,6 +128,12 @@ def projeler():
         kart(f"proje-{dosya}.svg", 340, 154, f"{ad}: {' '.join(satirlar)}", s, PANEL, 5)
 
 
+def iletisim():
+    s = f'<rect x="6" y="6" width="118" height="44" rx="22" fill="{LIMON}"/>' + yazi(65, 35, "LinkedIn", 19, ZEMIN, 700, 'text-anchor="middle"')
+    s += yazi(142, 35, "in/" + LINKEDIN, 19, MAVI, 600)
+    kart("linkedin.svg", 340, 56, f"LinkedIn: {LINKEDIN}", s.replace('rx="24"', 'rx="28"'), PANEL)
+
+
 if __name__ == "__main__":
     k = veri_al()
     # Profil reposunun kendi commit'leri sayilmaz, yoksa her yenileme yenisini tetikler
@@ -136,6 +143,6 @@ if __name__ == "__main__":
         raise SystemExit
     CIKTI.mkdir(exist_ok=True)
     takvim = k["contributionsCollection"]["contributionCalendar"]
-    giris(k); kapsul(takvim["weeks"]); sayilar(k, takvim); diller(k); projeler()
+    giris(k); kapsul(takvim["weeks"]); sayilar(k, takvim); diller(k); projeler(); iletisim()
     DURUM.write_text(json.dumps(durum, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     print("Kartlar hazir:", ", ".join(sorted(p.name for p in CIKTI.glob("*.svg"))))
