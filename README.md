@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="kartlar/giris.svg" width="100%" alt="Muhammet Hasan Ali Çolak, Marmara Üniversitesi Yapay Zeka Programcılığı öğrencisi" />
+  <img src="kartlar/giris.svg" width="100%" alt="Hasan Çolak, Marmara Üniversitesi Yapay Zeka Programcılığı öğrencisi" />
 </p>
 
-Merhaba, ben **Muhammet Hasan Ali Çolak**. Marmara Üniversitesi'nde **Yapay Zeka Programcılığı** okuyorum. **Python** ile makine öğrenmesi ve derin öğrenme, **C#** ile nesne yönelimli programlama projeleri geliştiriyorum.
+Merhaba, ben **Hasan Çolak** (Muhammet Hasan Ali Çolak). Marmara Üniversitesi'nde **Yapay Zeka Programcılığı** okuyorum. **Python** ile makine öğrenmesi ve derin öğrenme, **C#** ile nesne yönelimli programlama projeleri geliştiriyorum.
 
 ## Kısaca ben
 

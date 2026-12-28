@@ -11,7 +11,7 @@ from pathlib import Path
 # Palet: petrol laciverti zemin, gok mavisi ve limon yesili
 ZEMIN, PANEL, MAVI, LIMON = "#0a1a2f", "#14294a", "#7fb2ff", "#c6f24e"
 KULLANICI = "muhammedhasancolak-stack"
-AD = "Muhammet Hasan Ali Çolak"
+AD = "Hasan Çolak"
 ROL = "Yapay Zeka Programcılığı öğrencisi"
 OKUL = "Marmara Üniversitesi"
 ETIKETLER = ["Python", "C#", "C++", "SQL", "Makine öğrenmesi"]
@@ -60,8 +60,8 @@ def kart(dosya, g, y, baslik, ic, zemin=ZEMIN, yan=0):
 
 
 def giris(k):
-    s = yazi(28, 52, ROL, 20, LIMON, 600) + yazi(28, 95, AD, 34, BEYAZ, 700, 'textLength="446" lengthAdjust="spacingAndGlyphs"')
-    s += yazi(28, 126, OKUL, 19, SOLUK)
+    s = yazi(28, 50, ROL, 20, LIMON, 600) + yazi(28, 97, AD, 44, BEYAZ, 700)
+    s += yazi(28, 128, OKUL, 19, SOLUK)
     s += f'<clipPath id="a"><rect x="504" y="28" width="108" height="108" rx="30"/></clipPath><rect x="500" y="24" width="116" height="116" rx="34" fill="{LIMON}"/>'
     s += f'<image href="{k["avatar"]}" x="504" y="28" width="108" height="108" clip-path="url(#a)"/>'
     x = 28
