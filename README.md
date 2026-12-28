@@ -15,10 +15,10 @@ ben = {
 }
 ```
 
-## Katkılarımın sinir ağı
+## Haftalık katkılarım
 
 <p align="center">
-  <img src="kartlar/sinir-agi.svg" width="100%" alt="Son haftalardaki GitHub katkılarımı gösteren sinir ağı" />
+  <img src="kartlar/kapsul.svg" width="100%" alt="Son 14 haftadaki GitHub katkılarımı hafta hafta gösteren grafik" />
   <img src="kartlar/sayilar.svg" width="100%" alt="Yıllık katkı, aktif gün, açık repo ve takipçi sayılarım" />
 </p>
 
