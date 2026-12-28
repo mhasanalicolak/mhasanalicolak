@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(max-width: 600px)" srcset="kartlar/giris-mobil.svg" /><img src="kartlar/giris.svg" alt="Hasan Ali Çolak, Marmara Üniversitesi Yapay Zeka Operatörlüğü öğrencisi" /></picture>
+  <picture><source media="(max-width: 600px)" srcset="kartlar/giris-mobil.svg" /><img src="kartlar/giris.svg" alt="Hasan Ali Çolak, Marmara Üniversitesi Yapay Zeka Operatörlüğü Öğrencisi" /></picture>
 </p>
 
 Merhaba, ben **Hasan Ali Çolak** (Muhammet Hasan Ali Çolak). Marmara Üniversitesi'nde **Yapay Zeka Operatörlüğü** okuyorum. **Python** ile makine öğrenmesi ve derin öğrenme, **C#** ile nesne yönelimli programlama projeleri geliştiriyorum.
